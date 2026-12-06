@@ -177,3 +177,22 @@ test.describe('seo assets', () => {
     expect(data.offers.priceCurrency).toBe('USD');
   });
 });
+
+for (const width of [360, 390, 412, 430]) {
+  test(`no layout shift when web fonts arrive late (cold cache) at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 823 });
+    await page.route('**/fonts/*.woff2', async (route) => {
+      await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      window.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('./');
+    await page.waitForTimeout(2500);
+    expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.02);
+  });
+}

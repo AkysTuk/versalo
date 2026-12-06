@@ -36,8 +36,8 @@ no stock imagery — everything is HTML/CSS/inline SVG.
 
 | role | font | details |
 | --- | --- | --- |
-| Display (h1, h2, price) | **Space Grotesk 700**, self-hosted, latin subset woff2, `font-display: swap`, preloaded | h1 `clamp(42px, 6.4vw, 78px)`, lh 1.0, tracking −0.035em; h2 `clamp(28px, 4vw, 44px)`, tracking −0.02em; price 72px |
-| UI / body | **Inter variable** (wght 400–600), self-hosted latin subset woff2, `font-display: swap` | body 16px/1.6; lead 19px/1.55; small 13–14px |
+| Display (h1, h2, price) | **Space Grotesk 700**, latin subset woff2 **inlined as a data-URI** in the `<style>` (13 KB) so it is present on the first frame | h1 `clamp(42px, 6.4vw, 78px)`, lh 1.0, tracking −0.035em; h2 `clamp(28px, 4vw, 44px)`, tracking −0.02em; price 72px |
+| UI / body | **Inter variable** (wght 400–600), self-hosted latin subset woff2, preloaded, `font-display: optional` + metric-matched Arial fallback | body 16px/1.6; lead 19px/1.55; small 13–14px |
 | Non-Latin chips | system fonts (no web font) | 日本語, العربية etc. fall back to OS fonts |
 
 Fallback stacks with `size-adjust`-free system fallbacks: `"Space Grotesk", system-ui, sans-serif` /
