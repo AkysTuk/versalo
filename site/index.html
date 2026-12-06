@@ -1,1 +1,543 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Versalo</title></head><body></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sell in 30 languages by Friday | Versalo for Shopify</title>
+  <meta name="description" content="Versalo translates your whole Shopify store into 30 languages in one click: products, pages and checkout, SEO-ready. Starter plan $19/month.">
+  <link rel="canonical" href="https://akystuk.github.io/versalo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Versalo">
+  <meta property="og:url" content="https://akystuk.github.io/versalo/">
+  <meta property="og:title" content="Sell in 30 languages by Friday — Versalo">
+  <meta property="og:description" content="Translate your whole Shopify store into 30 languages in one click. SEO-ready, always in sync. Starter plan $19/month.">
+  <meta property="og:image" content="https://akystuk.github.io/versalo/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Versalo — Sell in 30 languages by Friday">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2348F5">
+  <link rel="preload" href="fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <script src="app.js" defer></script>
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("fonts/space-grotesk-700.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("fonts/inter-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Inter Fallback";
+      src: local("Arial");
+      ascent-override: 90.49%;
+      descent-override: 22.56%;
+      line-gap-override: 0%;
+      size-adjust: 107.06%;
+    }
+
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F4F6FA;
+      --surface-blue: #EEF1FF;
+      --placeholder: #E4E9F7;
+      --ink: #0B1220;
+      --muted: #4A5568;
+      --line: #E4E8EF;
+      --input-line: #CBD2DE;
+      --blue: #2348F5;
+      --blue-hover: #1532C4;
+      --yellow: #FFD43B;
+      --band-line: #2A3550;
+      --band-muted: #B7C0D1;
+      --band-label: #9FB0FF;
+      --on-blue-muted: #E6EBFF;
+      --error: #B42318;
+      --success: #1F7A4D;
+      --serp-link: #1A0DAB;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --shadow: 0 12px 32px rgba(11, 18, 32, .08);
+      --section-pad: clamp(64px, 10vw, 96px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: var(--blue); }
+    a:hover { color: var(--blue-hover); }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .band :focus-visible, .price-card :focus-visible { outline-color: var(--yellow); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    .container { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
+    @media (max-width: 420px) { .container { padding-inline: 16px; } }
+    .section { padding-block: var(--section-pad); }
+    .h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    .btn--primary { background: var(--blue); color: #FFFFFF; }
+    .btn--primary:hover { background: var(--blue-hover); color: #FFFFFF; }
+    .btn--dark { background: var(--ink); color: #FFFFFF; min-height: 44px; padding: 10px 18px; font-size: 15px; border-radius: 10px; }
+    .btn--dark:hover { background: #1E293B; color: #FFFFFF; }
+    .btn--ghost { color: var(--ink); padding-inline: 8px; }
+    .btn--ghost:hover { color: var(--blue); }
+
+    /* Header */
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 18px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+    }
+    .logo:hover { color: var(--ink); }
+    .nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 24px); font-size: 15px; }
+    .nav__link { color: var(--muted); text-decoration: none; padding: 10px 4px; }
+
+    /* Hero */
+    .hero .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 56px;
+      padding-block: clamp(32px, 6vw, 64px) clamp(56px, 8vw, 88px);
+    }
+    .hero__copy { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+    .pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      background: var(--surface-blue);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .pill__badge { background: var(--blue); color: #FFFFFF; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(42px, 6.4vw, 78px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .hero h1 mark {
+      color: inherit;
+      background: linear-gradient(transparent 62%, var(--yellow) 62%);
+      padding-inline: .08em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .lead { font-size: clamp(17px, 2vw, 19px); line-height: 1.55; color: var(--muted); max-width: 520px; }
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+    .ticks li { display: flex; align-items: center; gap: 6px; }
+    .ticks svg { flex: none; }
+
+    .hero__visual { flex: 1 1 420px; min-width: 0; position: relative; padding-block: 20px; }
+    .shop {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lang-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-tab {
+      min-height: 40px;
+      min-width: 48px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-tab[aria-selected="true"] { background: var(--blue); color: #FFFFFF; }
+    .product { background: #FFFFFF; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+    .product__img { height: 180px; background: var(--placeholder); display: flex; align-items: center; justify-content: center; }
+    .product__body { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .product__url { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .product__title { font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .product__price { font-size: 18px; font-weight: 600; color: var(--blue); }
+    .product__desc { font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .product__cta { margin-top: 6px; background: var(--ink); color: #FFFFFF; border-radius: 10px; padding: 12px; text-align: center; font-weight: 600; font-size: 14px; }
+    .float-chip {
+      position: absolute;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .float-chip--top { top: 0; right: 16px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .float-chip--bottom { bottom: 0; left: 16px; background: var(--yellow); }
+
+    /* Week band */
+    .band { background: var(--ink); color: #FFFFFF; }
+    .band .container { display: flex; flex-direction: column; gap: 40px; }
+    .week { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .day { border: 1px solid var(--band-line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .day__label { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--band-label); }
+    .day__title { font-weight: 600; }
+    .day__text { font-size: 14px; line-height: 1.5; color: var(--band-muted); }
+    .day--friday { background: var(--blue); border-color: var(--blue); }
+    .day--friday .day__label { align-self: flex-start; background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 0 8px; }
+    .day--friday .day__text { color: var(--on-blue-muted); }
+
+    /* Benefits */
+    .benefits .container { display: flex; flex-direction: column; gap: 40px; }
+    .bento { display: flex; flex-wrap: wrap; gap: 20px; }
+    .benefit {
+      flex: 1 1 300px;
+      min-width: 0;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (max-width: 420px) { .benefit { padding: 20px; } }
+    .benefit h3 { font-size: 20px; line-height: 1.3; margin-top: 6px; }
+    .benefit p { color: var(--muted); }
+    .mini { background: #FFFFFF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; }
+    .mini__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .mini__btn { background: var(--blue); color: #FFFFFF; border-radius: 8px; padding: 6px 12px; font-weight: 600; }
+    .mini__bar { height: 8px; background: var(--placeholder); border-radius: 99px; overflow: hidden; }
+    .mini__bar span { display: block; height: 100%; width: 100%; background: var(--blue); }
+    .mini__muted { color: var(--muted); }
+    .mini__strong { font-weight: 600; }
+    .serp__link { font-size: 16px; color: var(--serp-link); }
+    .mini__ok { color: var(--success); font-weight: 600; }
+
+    /* Languages */
+    .languages { background: var(--surface); }
+    .languages .container { display: flex; flex-direction: column; gap: 28px; }
+    .languages .h2 { font-size: clamp(24px, 3vw, 32px); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px; }
+    .chips li { background: #FFFFFF; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+
+    /* Pricing + signup */
+    .pricing .container { display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; }
+    .price-card {
+      flex: 1 1 360px;
+      min-width: 0;
+      background: var(--blue);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .price-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .price-card__name { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .badge { background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    .price { display: flex; align-items: baseline; gap: 6px; }
+    .price__amount { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; }
+    .price__period { color: var(--on-blue-muted); font-size: 18px; }
+    .features { display: flex; flex-direction: column; gap: 14px; }
+    .features li { display: flex; align-items: center; gap: 10px; }
+    .features svg { flex: none; }
+    .price-card__note { margin-top: auto; font-size: 14px; color: var(--on-blue-muted); }
+
+    .signup {
+      flex: 1 1 420px;
+      min-width: 0;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .signup__title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; }
+    .signup__sub { color: var(--muted); }
+    .signup-form { display: flex; flex-direction: column; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 14px; font-weight: 600; }
+    .field input {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 16px;
+      border: 1px solid var(--input-line);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 16px;
+    }
+    .field input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+    .field input[aria-invalid="true"] { border: 2px solid var(--error); padding: 12px 15px; }
+    .field__error { font-size: 14px; line-height: 1.4; color: var(--error); }
+    .signup__note { font-size: 13px; color: var(--muted); }
+    .success { background: #FFFFFF; border-radius: 16px; padding: 24px; overflow-wrap: anywhere; }
+    .success:focus { outline: none; }
+    .success:focus-visible { outline: 3px solid var(--blue); }
+    .success svg { display: block; margin-bottom: 12px; }
+    .success__title { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.25; margin-bottom: 8px; }
+    .success__text { color: var(--muted); }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 28px 16px; text-align: center; font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="./" aria-label="Versalo home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#2348F5"/><path d="M8 9l6 11 6-11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Versalo
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a class="nav__link" href="#pricing">Pricing</a>
+        <a class="btn btn--dark" href="#signup">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__copy">
+          <p class="pill"><span class="pill__badge">New</span>Shopify app · one-click translation</p>
+          <h1 id="hero-title">Sell in <mark>30 languages</mark> by Friday</h1>
+          <p class="lead">Versalo translates your whole Shopify store — products, collections, pages and checkout — in one click. No agency, no spreadsheets, no developer.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#signup">Start for $19/month</a>
+            <a class="btn btn--ghost" href="#week">How Friday works →</a>
+          </div>
+          <ul class="ticks" aria-label="Trial terms">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2348F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>14-day free trial</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2348F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cancel anytime</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2348F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Setup in 2 minutes</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="shop">
+            <div class="lang-tabs" role="tablist" aria-label="Preview the store in">
+              <button class="lang-tab" type="button" role="tab" id="tab-en" data-lang="EN" aria-selected="false" aria-controls="product-panel" tabindex="-1">EN</button>
+              <button class="lang-tab" type="button" role="tab" id="tab-de" data-lang="DE" aria-selected="true" aria-controls="product-panel">DE</button>
+              <button class="lang-tab" type="button" role="tab" id="tab-fr" data-lang="FR" aria-selected="false" aria-controls="product-panel" tabindex="-1">FR</button>
+              <button class="lang-tab" type="button" role="tab" id="tab-ja" data-lang="JA" aria-selected="false" aria-controls="product-panel" tabindex="-1">JA</button>
+            </div>
+            <div class="product" id="product-panel" role="tabpanel" aria-labelledby="tab-de" lang="de">
+              <div class="product__img">
+                <svg width="96" height="96" viewBox="0 0 64 64" fill="none" stroke="#2348F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 22h36l-3 34H17z"/><path d="M24 22v-4a8 8 0 0 1 16 0v4"/></svg>
+              </div>
+              <div class="product__body">
+                <p class="product__url" data-field="url">my-shop.com/de/products/tote</p>
+                <p class="product__title" data-field="title">Tragetasche aus Bio-Baumwolle</p>
+                <p class="product__price" data-field="price">27,00 €</p>
+                <p class="product__desc" data-field="desc">Geräumig, waschbar, langlebig. Passt für Laptop und Wocheneinkauf.</p>
+                <p class="product__cta" data-field="cta">In den Warenkorb</p>
+              </div>
+            </div>
+          </div>
+          <span class="float-chip float-chip--top">hreflang ✓</span>
+          <span class="float-chip float-chip--bottom">Checkout translated ✓</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="band section" id="week" aria-labelledby="week-title">
+      <div class="container">
+        <h2 class="h2" id="week-title">Monday you install. Friday you sell worldwide.</h2>
+        <ol class="week">
+          <li class="day"><span class="day__label">MON</span><span class="day__title">Install</span><span class="day__text">Add Versalo from the Shopify App Store.</span></li>
+          <li class="day"><span class="day__label">TUE</span><span class="day__title">Translate</span><span class="day__text">Tick your languages, press one button.</span></li>
+          <li class="day"><span class="day__label">WED</span><span class="day__title">Review</span><span class="day__text">Tweak any line in a side-by-side editor.</span></li>
+          <li class="day"><span class="day__label">THU</span><span class="day__title">Publish</span><span class="day__text">Local URLs and hreflang go live.</span></li>
+          <li class="day day--friday"><span class="day__label">FRI</span><span class="day__title">Sell</span><span class="day__text">Your first order from Osaka lands.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="benefits section" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <h2 class="h2" id="benefits-title">Go international without a translation project</h2>
+        <div class="bento">
+          <article class="benefit">
+            <div class="mini" aria-hidden="true">
+              <div class="mini__row"><span class="mini__btn">Translate store</span><span class="mini__strong">30 / 30</span></div>
+              <div class="mini__bar"><span></span></div>
+              <span class="mini__muted">1,240 products · 38 pages · checkout</span>
+            </div>
+            <h3>One click, whole store</h3>
+            <p>Products, collections, pages, menus and checkout text are translated together. Pick your languages, press Translate, done.</p>
+          </article>
+          <article class="benefit">
+            <div class="mini" aria-hidden="true" lang="de">
+              <span class="mini__muted">my-shop.com › de › products</span>
+              <span class="serp__link">Tragetasche aus Bio-Baumwolle – My Shop</span>
+              <span class="mini__muted">Geräumig, waschbar, langlebig. Kostenloser Versand ab 50 €.</span>
+            </div>
+            <h3>Found on every Google</h3>
+            <p>Each language gets its own URL, hreflang tags and translated meta, so shoppers in Berlin or Madrid find you in their own search.</p>
+          </article>
+          <article class="benefit">
+            <div class="mini" aria-hidden="true">
+              <div class="mini__row"><span class="mini__muted">Price changed</span><span class="mini__strong"><s class="mini__muted">$29</s> → $25</span></div>
+              <div class="mini__row"><span>DE</span><span>23,00 € ✓</span></div>
+              <div class="mini__row"><span>JA</span><span>¥3,700 ✓</span></div>
+              <span class="mini__ok">Synced to 30 languages · 2s ago</span>
+            </div>
+            <h3>Always in sync</h3>
+            <p>Add a product or change a description and every language updates on its own. Rewrite any line by hand whenever you like.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="languages section" id="languages" aria-labelledby="languages-title">
+      <div class="container">
+        <h2 class="h2" id="languages-title">All 30, written the way locals write</h2>
+        <ul class="chips">
+          <li lang="en">English</li>
+          <li lang="de">Deutsch</li>
+          <li lang="fr">Français</li>
+          <li lang="es">Español</li>
+          <li lang="it">Italiano</li>
+          <li lang="nl">Nederlands</li>
+          <li lang="pl">Polski</li>
+          <li lang="pt">Português</li>
+          <li lang="sv">Svenska</li>
+          <li lang="da">Dansk</li>
+          <li lang="no">Norsk</li>
+          <li lang="fi">Suomi</li>
+          <li lang="cs">Čeština</li>
+          <li lang="hu">Magyar</li>
+          <li lang="ro">Română</li>
+          <li lang="hr">Hrvatski</li>
+          <li lang="el">Ελληνικά</li>
+          <li lang="tr">Türkçe</li>
+          <li lang="uk">Українська</li>
+          <li lang="ja">日本語</li>
+          <li lang="ko">한국어</li>
+          <li lang="zh-Hans">简体中文</li>
+          <li lang="zh-Hant">繁體中文</li>
+          <li lang="th">ไทย</li>
+          <li lang="vi">Tiếng Việt</li>
+          <li lang="id">Bahasa Indonesia</li>
+          <li lang="ms">Bahasa Melayu</li>
+          <li lang="hi">हिन्दी</li>
+          <li lang="ar" dir="rtl">العربية</li>
+          <li lang="he" dir="rtl">עברית</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing" aria-label="Pricing and signup">
+      <div class="container">
+        <div class="price-card">
+          <div class="price-card__head">
+            <h2 class="price-card__name">Starter</h2>
+            <span class="badge">Everything included</span>
+          </div>
+          <p class="price"><span class="price__amount">$19</span><span class="price__period">/month</span></p>
+          <ul class="features">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>All 30 languages</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited automatic updates</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>SEO-ready translated URLs</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Manual edits for any line</li>
+          </ul>
+          <p class="price-card__note">14-day free trial. No card needed to start.</p>
+        </div>
+
+        <div class="signup" id="signup">
+          <h2 class="signup__title">Start your free trial</h2>
+          <p class="signup__sub">We’ll email your install link in a minute.</p>
+          <form class="signup-form" id="signup-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-error">
+              <p class="field__error" id="email-error" hidden></p>
+            </div>
+            <button class="btn btn--primary" type="submit">Start translating</button>
+            <p class="signup__note">No spam. Unsubscribe in one click.</p>
+          </form>
+          <div class="success" id="signup-success" role="status" tabindex="-1" hidden>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+            <p class="success__title">Thanks, <span data-success="name"></span> — you’re in!</p>
+            <p class="success__text">Check <strong data-success="email"></strong> for your install link. Your store can speak 30 languages by Friday.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Versalo · A fictional product made for a test task.</p>
+  </footer>
+</body>
+</html>
