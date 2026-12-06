@@ -1,13 +1,14 @@
 # PACKAGES.md — Tooling
 
-The shipped site has **zero runtime dependencies**. npm is used only for dev tooling.
+The shipped site has **zero runtime dependencies**: Astro renders static HTML at build time and ships no framework JS.
 
 | package | type | why |
 | --- | --- | --- |
+| `astro` 7 | build | static site generation: components + data loops → one static `index.html` |
 | `@playwright/test` | dev | e2e tests (form, dataLayer, meta, 390 px overflow) and OG image rendering |
 | `@fontsource/space-grotesk` | dev | source of the self-hosted `space-grotesk-latin-700-normal.woff2` |
 | `@fontsource-variable/inter` | dev | source of the self-hosted `inter-latin-wght-normal.woff2` |
-| `http-server` | dev | static server for tests and local Lighthouse (`npx http-server site -p 4173`) |
+| `scripts/serve-dist.mjs` | dev | zero-dependency server for `dist/` under `/versalo/` (tests, Lighthouse); `astro preview` may detach to the background |
 | `lighthouse` (via `npx`) | dev | local mobile performance audit, uses installed Google Chrome |
 
 ## Assistant tooling used for this task (per the brief)

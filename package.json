@@ -3,16 +3,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "http-server site -a 127.0.0.1 -p 4173 -c-1 --silent",
-    "test": "playwright test",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "serve": "node scripts/serve-dist.mjs",
+    "test": "astro build && playwright test",
     "fonts": "node scripts/copy-fonts.mjs",
     "og": "node scripts/make-og.mjs",
-    "lh": "lighthouse http://127.0.0.1:4173/ --quiet --chrome-flags=\"--headless=new\" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=.lighthouse/mobile"
+    "lh": "lighthouse http://127.0.0.1:4321/versalo/ --quiet --chrome-flags=\"--headless=new\" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=.lighthouse/mobile"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
-    "@playwright/test": "^1.65.2",
-    "http-server": "^14.1.1"
+    "@playwright/test": "^1.65.2"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

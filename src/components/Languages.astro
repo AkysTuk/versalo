@@ -1,0 +1,11 @@
+---
+import { languages } from '../data/landing';
+---
+<section class="languages section" id="languages" aria-labelledby="languages-title">
+  <div class="container">
+    <h2 class="h2" id="languages-title">All {languages.length}, written the way locals write</h2>
+    <ul class="chips">
+      {languages.map((l) => <li lang={l.code} dir={l.dir}>{l.name}</li>)}
+    </ul>
+  </div>
+</section>

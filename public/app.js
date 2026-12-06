@@ -55,12 +55,9 @@
   }
 
   // ---- Hero language tabs -------------------------------------------------
-  var PRODUCTS = {
-    EN: { url: 'my-shop.com/products/tote', title: 'Organic cotton tote bag', price: '$29.00', desc: 'Roomy, washable, made to last. Fits a laptop and the weekly shop.', cta: 'Add to cart' },
-    DE: { url: 'my-shop.com/de/products/tote', title: 'Tragetasche aus Bio-Baumwolle', price: '27,00 €', desc: 'Geräumig, waschbar, langlebig. Passt für Laptop und Wocheneinkauf.', cta: 'In den Warenkorb' },
-    FR: { url: 'my-shop.com/fr/products/tote', title: 'Sac cabas en coton bio', price: '27,00 €', desc: 'Spacieux, lavable, conçu pour durer. Pour l’ordinateur comme pour les courses.', cta: 'Ajouter au panier' },
-    JA: { url: 'my-shop.com/ja/products/tote', title: 'オーガニックコットンのトートバッグ', price: '¥4,300', desc: 'たっぷり入って洗える、長く使えるトート。ノートPCも週末の買い物も。', cta: 'カートに追加' }
-  };
+  // Product variants are rendered by Astro from src/data/landing.ts into #product-data (one source).
+  var dataEl = document.getElementById('product-data');
+  var PRODUCTS = dataEl ? JSON.parse(dataEl.textContent) : {};
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.lang-tabs [role="tab"]'));
   var card = document.getElementById('product-panel');
 
@@ -79,7 +76,7 @@
     });
   }
 
-  if (card) {
+  if (card && dataEl) {
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { select(tab); });
       tab.addEventListener('keydown', function (e) {

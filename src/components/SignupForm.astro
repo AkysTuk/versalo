@@ -1,0 +1,34 @@
+---
+// Behaviour (validation, success state, dataLayer event) lives in public/app.js.
+const fields = [
+  { id: 'name', label: 'Name', type: 'text', autocomplete: 'name' },
+  { id: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email' },
+] as const;
+---
+<div class="signup" id="signup">
+  <h2 class="signup__title">Start your free trial</h2>
+  <p class="signup__sub">We’ll email your install link in a minute.</p>
+  <form class="signup-form" id="signup-form" novalidate>
+    {fields.map((f) => (
+      <div class="field">
+        <label for={f.id}>{f.label}</label>
+        <input
+          id={f.id}
+          name={f.id}
+          type={f.type}
+          autocomplete={f.autocomplete}
+          inputmode={'inputmode' in f ? f.inputmode : undefined}
+          aria-describedby={`${f.id}-error`}
+        />
+        <p class="field__error" id={`${f.id}-error`} hidden></p>
+      </div>
+    ))}
+    <button class="btn btn--primary" type="submit">Start translating</button>
+    <p class="signup__note">No spam. Unsubscribe in one click.</p>
+  </form>
+  <div class="success" id="signup-success" role="status" tabindex="-1" hidden>
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M8 12.5l2.5 2.5L16 9.5" /></svg>
+    <p class="success__title">Thanks, <span data-success="name"></span> — you’re in!</p>
+    <p class="success__text">Check <strong data-success="email"></strong> for your install link. Your store can speak 30 languages by Friday.</p>
+  </div>
+</div>

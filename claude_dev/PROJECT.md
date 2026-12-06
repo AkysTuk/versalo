@@ -9,7 +9,7 @@ must stay online and every requirement must be satisfied *literally*.
 
 - Live URL (canonical): `https://akystuk.github.io/versalo/`
 - Repo (public): `https://github.com/AkysTuk/versalo`
-- Hosting: GitHub Pages, deployed by a GitHub Actions workflow from the `site/` folder.
+- Hosting: GitHub Pages, deployed by a GitHub Actions workflow (`astro build` → tests → `dist/`). Migrated from hand-written `site/` to Astro 7 on 2026-12-06 (see `plan/07-astro.md`).
 - Visual source of truth: `claude_dev/design/approved-direction-A.dc.html`
   (direction **A · Clean Signal**, approved in the design canvas
   https://claude.ai/artifact/587DVa6ui5mwdHax9vpwKt#artboard-Main).

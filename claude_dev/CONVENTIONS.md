@@ -1,5 +1,9 @@
 # CONVENTIONS.md — Coding Standards
 
+> Since phase 07 the page is built with Astro: markup lives in `src/components/*.astro`, repeated content in
+> `src/data/landing.ts`, styles in `src/styles/global.css`, untouched files in `public/`. The HTML/CSS/JS rules
+> below still apply to what those produce.
+
 ## 1. Layout
 
 ```

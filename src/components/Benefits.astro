@@ -1,0 +1,37 @@
+---
+import Benefit from './Benefit.astro';
+---
+<section class="benefits section" id="benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <h2 class="h2" id="benefits-title">Go international without a translation project</h2>
+    <div class="bento">
+      <Benefit title="One click, whole store">
+        <Fragment slot="visual">
+          <div class="mini__row"><span class="mini__btn">Translate store</span><span class="mini__strong">30 / 30</span></div>
+          <div class="mini__bar"><span></span></div>
+          <span class="mini__muted">1,240 products · 38 pages · checkout</span>
+        </Fragment>
+        Products, collections, pages, menus and checkout text are translated together. Pick your languages, press Translate, done.
+      </Benefit>
+
+      <Benefit title="Found on every Google" visualLang="de">
+        <Fragment slot="visual">
+          <span class="mini__muted">my-shop.com › de › products</span>
+          <span class="serp__link">Tragetasche aus Bio-Baumwolle – My Shop</span>
+          <span class="mini__muted">Geräumig, waschbar, langlebig. Kostenloser Versand ab 50 €.</span>
+        </Fragment>
+        Each language gets its own URL, hreflang tags and translated meta, so shoppers in Berlin or Madrid find you in their own search.
+      </Benefit>
+
+      <Benefit title="Always in sync">
+        <Fragment slot="visual">
+          <div class="mini__row"><span class="mini__muted">Price changed</span><span class="mini__strong"><s class="mini__muted">$29</s> → $25</span></div>
+          <div class="mini__row"><span>DE</span><span>23,00 € ✓</span></div>
+          <div class="mini__row"><span>JA</span><span>¥3,700 ✓</span></div>
+          <span class="mini__ok">Synced to 30 languages · 2s ago</span>
+        </Fragment>
+        Add a product or change a description and every language updates on its own. Rewrite any line by hand whenever you like.
+      </Benefit>
+    </div>
+  </div>
+</section>

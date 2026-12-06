@@ -1,0 +1,22 @@
+---
+import CheckIcon from './CheckIcon.astro';
+import ProductPreview from './ProductPreview.astro';
+import { heroTicks, plan } from '../data/landing';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__copy">
+      <p class="pill"><span class="pill__badge">New</span>Shopify app · one-click translation</p>
+      <h1 id="hero-title">Sell in <mark>30 languages</mark> by Friday</h1>
+      <p class="lead">Versalo translates your whole Shopify store — products, collections, pages and checkout — in one click. No agency, no spreadsheets, no developer.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#signup">Start for ${plan.price}/{plan.period}</a>
+        <a class="btn btn--ghost" href="#week">How Friday works →</a>
+      </div>
+      <ul class="ticks" aria-label="Trial terms">
+        {heroTicks.map((tick) => <li><CheckIcon size={16} stroke={3} />{tick}</li>)}
+      </ul>
+    </div>
+    <ProductPreview />
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import { week } from '../data/landing';
+---
+<section class="band section" id="week" aria-labelledby="week-title">
+  <div class="container">
+    <h2 class="h2" id="week-title">Monday you install. Friday you sell worldwide.</h2>
+    <ol class="week">
+      {week.map((d) => (
+        <li class:list={['day', { 'day--friday': d.highlight }]}>
+          <span class="day__label">{d.day}</span>
+          <span class="day__title">{d.title}</span>
+          <span class="day__text">{d.text}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

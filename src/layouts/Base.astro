@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import interUrl from '../assets/fonts/inter-var.woff2?url';
+import { SITE_URL, seo, plan } from '../data/landing';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Versalo',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, Shopify',
+  description: 'Translate your whole Shopify store into 30 languages in one click.',
+  url: SITE_URL,
+  image: seo.ogImage,
+  offers: {
+    '@type': 'Offer',
+    name: plan.name,
+    price: String(plan.price),
+    priceCurrency: plan.currency,
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: String(plan.price),
+      priceCurrency: plan.currency,
+      unitText: 'MONTH',
+      billingDuration: 'P1M',
+    },
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={SITE_URL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Versalo" />
+    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:title" content={seo.ogTitle} />
+    <meta property="og:description" content={seo.ogDescription} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2348F5" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+    <script is:inline src={`${base}app.js`} defer></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

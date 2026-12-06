@@ -188,7 +188,7 @@ test.describe('seo assets', () => {
 for (const width of [360, 390, 412, 430]) {
   test(`no layout shift when web fonts arrive late (cold cache) at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 823 });
-    await page.route('**/fonts/*.woff2', async (route) => {
+    await page.route('**/*.woff2', async (route) => {
       await new Promise((r) => setTimeout(r, 1500));
       await route.continue();
     });

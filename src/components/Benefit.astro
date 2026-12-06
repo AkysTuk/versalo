@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  /** Language of the mini visual, when it is not English. */
+  visualLang?: string;
+}
+const { title, visualLang } = Astro.props;
+---
+<article class="benefit">
+  <div class="mini" aria-hidden="true" lang={visualLang}>
+    <slot name="visual" />
+  </div>
+  <h3>{title}</h3>
+  <p><slot /></p>
+</article>

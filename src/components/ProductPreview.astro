@@ -1,0 +1,41 @@
+---
+import { products, defaultLang, type LangCode } from '../data/landing';
+
+const codes = Object.keys(products) as LangCode[];
+const current = products[defaultLang];
+const tabId = (code: string) => `tab-${code.toLowerCase()}`;
+---
+<div class="hero__visual">
+  <div class="shop">
+    <div class="lang-tabs" role="tablist" aria-label="Preview the store in">
+      {codes.map((code) => (
+        <button
+          class="lang-tab"
+          type="button"
+          role="tab"
+          id={tabId(code)}
+          data-lang={code}
+          aria-selected={code === defaultLang ? 'true' : 'false'}
+          aria-controls="product-panel"
+          tabindex={code === defaultLang ? undefined : '-1'}
+        >{code}</button>
+      ))}
+    </div>
+    <div class="product" id="product-panel" role="tabpanel" aria-labelledby={tabId(defaultLang)} lang={defaultLang.toLowerCase()}>
+      <div class="product__img">
+        <svg width="96" height="96" viewBox="0 0 64 64" fill="none" stroke="#2348F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 22h36l-3 34H17z" /><path d="M24 22v-4a8 8 0 0 1 16 0v4" /></svg>
+      </div>
+      <div class="product__body">
+        <p class="product__url" data-field="url">{current.url}</p>
+        <p class="product__title" data-field="title">{current.title}</p>
+        <p class="product__price" data-field="price">{current.price}</p>
+        <p class="product__desc" data-field="desc">{current.desc}</p>
+        <p class="product__cta" data-field="cta">{current.cta}</p>
+      </div>
+    </div>
+  </div>
+  <span class="float-chip float-chip--top">hreflang ✓</span>
+  <span class="float-chip float-chip--bottom">Checkout translated ✓</span>
+  <!-- Read by public/app.js to switch tabs: same data as the markup above, one source. -->
+  <script type="application/json" id="product-data" set:html={JSON.stringify(products)} />
+</div>
