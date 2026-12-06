@@ -28,3 +28,11 @@
   at all; a late swap (the shift) is impossible. Worst case on a very slow first visit: system font headline.
 - `Inter Fallback` now also lists Liberation Sans / Arimo (Arial-metric-compatible) for Linux, where
   PageSpeed runs.
+
+## Live SEO page audit (query: "translate Shopify store into multiple languages")
+- No indexing blockers (200, no noindex, self-canonical, content in initial HTML).
+- Title led with the slogan, not the query → changed to "Translate Your Shopify Store into 30 Languages | Versalo";
+  description rewritten to match (147 chars). `og:title` keeps the headline for social shares.
+- Known limitation: crawlers read robots.txt only at the host root (`akystuk.github.io/robots.txt` → 404 =
+  allow all), so `/versalo/robots.txt` and its `Sitemap:` line are ignored on a GitHub Pages project site.
+  Harmless; submit the sitemap in Search Console if the page should be indexed.
