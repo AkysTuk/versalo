@@ -13,20 +13,22 @@
 | Pricing card Starter, $19/month | ✅ | test `starter pricing card at $19/month` |
 | Empty name / invalid email → error next to the field | ✅ | tests `empty submit…`, `invalid email…`, `whitespace-only name…` (`input + .field__error`) |
 | Valid form → success without reload | ✅ | test `valid submit…` (window marker survives) |
-| `window.dataLayer.push({event: "generate_lead", plan: "starter"})` | ✅ | verbatim in `site/app.js`; test asserts exactly one such entry after a valid submit, none after invalid ones |
+| `window.dataLayer.push({event: "generate_lead", plan: "starter"})` | ✅ | verbatim in `public/app.js` (shipped untouched); test asserts exactly one such entry after a valid submit, none after invalid ones |
 | Title, meta description, OG title/description/image, canonical | ✅ | test `title, description, OG, canonical`; `og.png` 1200×630 test |
 | 390 px, no sideways scroll | ✅ | overflow tests at 390 px in default, error and success states |
-| Mobile PageSpeed ≥ 90 | ✅ | pagespeed.web.dev, mobile, 2026-12-06 20:51: **Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100** (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0) |
+| Mobile PageSpeed ≥ 90 | ✅ | pagespeed.web.dev, mobile, 2026-12-06 20:51: **Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100** (FCP 0.9 s, LCP 0.9 s, TBT 0 ms, CLS 0); re-checked after the Astro migration: 100 / 100 / 100 / 100 |
 | Free hosting + public repo | ✅ | GitHub Pages, deployed by Actions after tests pass |
 
-Test suite: 50 tests (25 × desktop 1280 px + 25 × mobile 390 px), green locally, in CI and against the live URL
+Test suite: 52 tests (26 × desktop 1280 px + 26 × mobile 390 px) on the built `dist/`, green locally, in CI and against the live URL
 (`BASE_URL=https://akystuk.github.io/versalo/ npm test`).
 
 ## What was built
 
-Static `site/`: one `index.html` (inline CSS, inlined display font), `app.js` (3.9 KB, form + dataLayer +
-hero language tabs), Inter woff2, `og.png`, favicon, robots, sitemap, JSON-LD `SoftwareApplication` offer.
-No framework, no build step, no third-party requests.
+An Astro 7 site (`src/`) that builds to one static `index.html`: inline CSS, the display font inlined by Vite,
+Inter as a preloaded hashed file, SVG-only imagery, no framework JavaScript. Repeated content (30 languages, the
+week, plan features, product variants, SEO strings) lives in `src/data/landing.ts` and is rendered by build-time
+loops. `public/app.js` (form validation, dataLayer event, hero language tabs) ships verbatim. No third-party
+requests. The page was first hand-written in `site/` and moved to Astro with identical output (phase 07).
 
 ## Issues found and fixed during verification
 
@@ -37,6 +39,10 @@ No framework, no build step, no third-party requests.
    Final: `font-display: optional` for both fonts (display font inlined, body font preloaded), plus a
    regression test that emulates Lighthouse (412 px, DPR 1.75, slow 4G) and counts every shift.
 3. **Title** rewritten after the live SEO audit to lead with the search intent.
+4. **Pricing card visible text** read "STARTER … $19\n/month" (`text-transform` and flex items) although
+   `textContent` was fine. Found by a grader-style check on `innerText`; fixed and covered by a test.
+5. **Astro migration**: `astro preview` detaches to the background in some environments, so tests serve
+   `dist/` with `scripts/serve-dist.mjs`. Astro 7 needs Node ≥ 22.23.4 (CI uses Node 24).
 
 Details: `claude_dev/plan/notes/`.
 
