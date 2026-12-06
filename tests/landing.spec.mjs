@@ -55,3 +55,100 @@ test('no horizontal scroll', async ({ page }) => {
   const { sw, vw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: window.innerWidth }));
   expect(sw).toBeLessThanOrEqual(vw);
 });
+
+const leads = (page) => page.evaluate(() => (window.dataLayer || []).filter((e) => e && e.event === 'generate_lead'));
+
+test.describe('signup form', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('./');
+    await page.evaluate(() => { window.__noReload = true; });
+  });
+
+  test('empty submit shows both errors next to fields', async ({ page }) => {
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    for (const id of ['name', 'email']) {
+      const err = page.locator(`#${id} + .field__error`);
+      await expect(err).toBeVisible();
+      await expect(err).not.toBeEmpty();
+      await expect(page.locator(`#${id}`)).toHaveAttribute('aria-invalid', 'true');
+    }
+    await expect(page.locator('#name')).toBeFocused();
+    expect(await leads(page)).toHaveLength(0);
+    await expect(page.locator('#signup-success')).toBeHidden();
+  });
+
+  test('invalid email shows only email error', async ({ page }) => {
+    await page.getByLabel('Name').fill('Maria');
+    await page.getByLabel('Email').fill('maria@shop');
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    await expect(page.locator('#name + .field__error')).toBeHidden();
+    await expect(page.locator('#email + .field__error')).toHaveText('Enter a valid email, like you@store.com.');
+    expect(await leads(page)).toHaveLength(0);
+  });
+
+  test('whitespace-only name is rejected', async ({ page }) => {
+    await page.getByLabel('Name').fill('   ');
+    await page.getByLabel('Email').fill('maria@store.com');
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    await expect(page.locator('#name + .field__error')).toHaveText('Please enter your name.');
+  });
+
+  test('error clears once the field is fixed', async ({ page }) => {
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    await page.getByLabel('Name').fill('Maria');
+    await expect(page.locator('#name + .field__error')).toBeHidden();
+    await expect(page.locator('#name')).not.toHaveAttribute('aria-invalid', 'true');
+  });
+
+  test('valid submit: success, single dataLayer event, no reload', async ({ page }) => {
+    await page.getByLabel('Name').fill('Maria');
+    await page.getByLabel('Email').fill('maria@store.com');
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    const success = page.locator('#signup-success');
+    await expect(success).toBeVisible();
+    await expect(success).toContainText('Maria');
+    await expect(success).toContainText('maria@store.com');
+    await expect(page.locator('#signup-form')).toBeHidden();
+    expect(await leads(page)).toEqual([{ event: 'generate_lead', plan: 'starter' }]);
+    expect(await page.evaluate(() => window.__noReload)).toBe(true);
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(sw).toBeLessThanOrEqual(page.viewportSize().width);
+  });
+
+  test('user input is rendered as text, not HTML', async ({ page }) => {
+    await page.getByLabel('Name').fill('<img src=x onerror=window.__xss=1>');
+    await page.getByLabel('Email').fill('a@b.co');
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    await expect(page.locator('#signup-success img')).toHaveCount(0);
+    expect(await page.evaluate(() => window.__xss)).toBeUndefined();
+  });
+
+  test('error state has no horizontal scroll', async ({ page }) => {
+    await page.getByLabel('Email').fill('not-an-email');
+    await page.getByRole('button', { name: 'Start translating' }).click();
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(sw).toBeLessThanOrEqual(page.viewportSize().width);
+  });
+});
+
+test('app.js contains the exact dataLayer call', async ({ request }) => {
+  const src = await (await request.get('app.js')).text();
+  expect(src).toContain('window.dataLayer.push({event: "generate_lead", plan: "starter"})');
+});
+
+test('hero language tabs switch the product card', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('tab', { name: 'JA' }).click();
+  await expect(page.getByRole('tab', { name: 'JA' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'DE' })).toHaveAttribute('aria-selected', 'false');
+  await expect(page.locator('[data-field="title"]')).toHaveText('オーガニックコットンのトートバッグ');
+});
+
+test('no console errors', async ({ page }) => {
+  const errors = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Start translating' }).click();
+  expect(errors).toEqual([]);
+});
