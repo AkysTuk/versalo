@@ -188,7 +188,7 @@ for (const width of [360, 390, 412, 430]) {
     await page.addInitScript(() => {
       window.__cls = 0;
       new PerformanceObserver((list) => {
-        for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+        for (const e of list.getEntries()) window.__cls += e.value; // count all, like Lighthouse (emulation flags hadRecentInput)
       }).observe({ type: 'layout-shift', buffered: true });
     });
     await page.goto('./');
@@ -196,3 +196,23 @@ for (const width of [360, 390, 412, 430]) {
     expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.02);
   });
 }
+
+test('no layout shift on a throttled first load (Lighthouse Moto G emulation, slow 4G)', async ({ browser, browserName, baseURL }) => {
+  test.skip(browserName !== 'chromium', 'CDP throttling is Chromium-only');
+  const context = await browser.newContext({ baseURL, viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.75 });
+  const page = await context.newPage();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) window.__cls += e.value; // count all, like Lighthouse (emulation flags hadRecentInput)
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('./');
+  await page.waitForTimeout(3000);
+  const cls = await page.evaluate(() => window.__cls);
+  await context.close();
+  expect(cls).toBeLessThan(0.02);
+});

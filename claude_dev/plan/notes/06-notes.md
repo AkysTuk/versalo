@@ -15,3 +15,16 @@
 - Regression test: `no layout shift when web fonts arrive late (cold cache) at {360,390,412,430}px`.
 - PageSpeed API: anonymous daily quota exhausted (HTTP 429) during verification → measured with Lighthouse
   12 (same engine, mobile preset) against the live URL; final check on pagespeed.web.dev in the browser.
+
+### Correction — the first fix was incomplete
+- Live Lighthouse after the data-URI change: still CLS 0.186 in 2 of 4 runs. The data-URI font also loads
+  asynchronously (Lighthouse network log: 364–407 ms), so the first frame was still painted in the fallback
+  and `swap` then re-wrapped the h1.
+- The first regression test missed it: it delayed only network `.woff2` requests and filtered
+  `hadRecentInput` shifts; under mobile emulation Chrome flags this shift `hadRecentInput: true`, while
+  Lighthouse counts it. New test: Lighthouse-like context (412×823, DPR 1.75, mobile) + slow-4G CDP
+  throttling, counting every shift → reproduced 0.186 deterministically.
+- Fix: Space Grotesk `font-display: optional` as well → a font is either used from the first frame or not
+  at all; a late swap (the shift) is impossible. Worst case on a very slow first visit: system font headline.
+- `Inter Fallback` now also lists Liberation Sans / Arimo (Arial-metric-compatible) for Linux, where
+  PageSpeed runs.
