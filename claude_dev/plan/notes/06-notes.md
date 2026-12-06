@@ -36,3 +36,10 @@
 - Known limitation: crawlers read robots.txt only at the host root (`akystuk.github.io/robots.txt` → 404 =
   allow all), so `/versalo/robots.txt` and its `Sitemap:` line are ignored on a GitHub Pages project site.
   Harmless; submit the sitemap in Search Console if the page should be indexed.
+
+## Strict re-check against the task page criteria (2026-12-06)
+- A checker-style script (innerText, Enter/click/requestSubmit submits, 6 invalid emails, spied `dataLayer.push`)
+  passed 47/48. Failure: the pricing card's visible text (`innerText`) read `STARTER … $19\n/month` —
+  `text-transform: uppercase` and flex items split the price. Tests used `textContent`, so they missed it.
+- Fix: no text-transform on the plan name; price spans are inline (no flex). New test asserts the card's
+  `innerText` contains `Starter` and `$19/month` (case-sensitive).

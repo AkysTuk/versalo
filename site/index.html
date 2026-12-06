@@ -300,11 +300,11 @@
       gap: 22px;
     }
     .price-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .price-card__name { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .price-card__name { font-size: 16px; font-weight: 600; letter-spacing: .02em; }
     .badge { background: var(--yellow); color: var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
-    .price { display: flex; align-items: baseline; gap: 6px; }
+    .price { line-height: 1; } /* inline spans: innerText reads "$19/month" */
     .price__amount { font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -0.04em; }
-    .price__period { color: var(--on-blue-muted); font-size: 18px; }
+    .price__period { color: var(--on-blue-muted); font-size: 18px; margin-left: 6px; }
     .features { display: flex; flex-direction: column; gap: 14px; }
     .features li { display: flex; align-items: center; gap: 10px; }
     .features svg { flex: none; }

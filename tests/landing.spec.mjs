@@ -27,6 +27,13 @@ test.describe('content', () => {
     await expect(card).toContainText('$19/month');
   });
 
+  test('pricing card visible text (innerText) reads "Starter" and "$19/month"', async ({ page }) => {
+    await page.goto('./');
+    const visible = await page.locator('#pricing .price-card').evaluate((el) => el.innerText);
+    expect(visible).toContain('Starter'); // case-sensitive: no text-transform
+    expect(visible).toContain('$19/month'); // no line break between amount and period
+  });
+
   test('signup form with name and email fields', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByLabel('Name')).toBeVisible();
