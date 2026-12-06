@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Versalo OG image</title>
+<style>
+  @font-face { font-family: "Space Grotesk"; src: url("../site/fonts/space-grotesk-700.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Inter"; src: url("../site/fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: Inter, sans-serif;
+    color: #0B1220;
+    background: #FFFFFF;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 48px;
+    padding: 64px 72px;
+    position: relative;
+  }
+  .left { display: flex; flex-direction: column; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: "Space Grotesk"; font-weight: 700; font-size: 32px; }
+  h1 { margin: 0; font-family: "Space Grotesk"; font-weight: 700; font-size: 84px; line-height: 1.0; letter-spacing: -0.035em; }
+  mark { color: inherit; background: linear-gradient(transparent 62%, #FFD43B 62%); padding: 0 6px; -webkit-box-decoration-break: clone; }
+  .meta { display: flex; gap: 16px; align-items: center; font-size: 22px; font-weight: 600; }
+  .price { background: #2348F5; color: #fff; border-radius: 999px; padding: 10px 22px; }
+  .muted { color: #4A5568; font-weight: 500; }
+  .card { align-self: center; background: #F4F6FA; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .row { background: #fff; border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: baseline; font-size: 20px; white-space: nowrap; }
+  .row b { color: #2348F5; font-size: 15px; width: 30px; flex: none; }
+  .row.on { outline: 3px solid #2348F5; }
+  .more { font-size: 16px; color: #4A5568; padding-left: 4px; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #2348F5; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="logo">
+      <svg width="44" height="44" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2348F5"/><path d="M8 9l6 11 6-11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Versalo
+    </div>
+    <h1>Sell in <mark>30 languages</mark> by Friday</h1>
+    <div class="meta"><span class="price">Starter · $19/month</span><span class="muted">One-click Shopify translation</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><b>EN</b>Organic cotton tote bag</div>
+    <div class="row on"><b>DE</b>Bio-Baumwolltasche</div>
+    <div class="row"><b>FR</b>Sac cabas en coton bio</div>
+    <div class="row"><b>ES</b>Bolso de algodón orgánico</div>
+    <div class="row"><b>JA</b>コットントートバッグ</div>
+    <div class="more">+ 25 more languages, live in your store</div>
+  </div>
+  <div class="bar"></div>
+</body>
+</html>

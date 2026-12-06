@@ -152,3 +152,28 @@ test('no console errors', async ({ page }) => {
   await page.getByRole('button', { name: 'Start translating' }).click();
   expect(errors).toEqual([]);
 });
+
+test.describe('seo assets', () => {
+  test('og.png is a 1200x630 PNG', async ({ request }) => {
+    const res = await request.get('og.png');
+    expect(res.status()).toBe(200);
+    const buf = await res.body();
+    expect(buf.subarray(1, 4).toString()).toBe('PNG');
+    expect(buf.readUInt32BE(16)).toBe(1200);
+    expect(buf.readUInt32BE(20)).toBe(630);
+  });
+
+  test('robots, sitemap, favicon served', async ({ request }) => {
+    for (const p of ['robots.txt', 'sitemap.xml', 'favicon.svg']) {
+      expect((await request.get(p)).status(), p).toBe(200);
+    }
+  });
+
+  test('JSON-LD offer is Starter $19', async ({ page }) => {
+    await page.goto('./');
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(data['@type']).toBe('SoftwareApplication');
+    expect(data.offers.price).toBe('19');
+    expect(data.offers.priceCurrency).toBe('USD');
+  });
+});
